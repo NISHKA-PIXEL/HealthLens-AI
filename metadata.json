@@ -1,0 +1,6 @@
+{
+  "name": "HealthLens AI",
+  "description": "AI-powered medical report explanation and health tracking platform. Simple language explanations, trend analysis, and multilingual support.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}

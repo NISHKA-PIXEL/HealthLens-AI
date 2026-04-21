@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Basic user preferences and metadata",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "darkMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Report": {
+      "title": "Medical Report",
+      "description": "Medical report data and AI analysis",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "testName": { "type": "string" },
+        "extractedData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "test": { "type": "string" },
+              "value": { "type": "number" },
+              "unit": { "type": "string" },
+              "status": { "type": "string", "enum": ["Normal", "High", "Low"] },
+              "range": { "type": "string" }
+            }
+          }
+        },
+        "aiExplanation": { "type": "string" },
+        "aiAdvice": { "type": "string" },
+        "hindiExplanation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "extractedData"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": "Report",
+      "description": "User specific medical reports"
+    }
+  }
+}
